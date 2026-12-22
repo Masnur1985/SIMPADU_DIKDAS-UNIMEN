@@ -1,0 +1,91 @@
+import { DokumenKurikulumItem } from '../types';
+
+export const INITIAL_DOKUMEN_KURIKULUM: DokumenKurikulumItem[] = [
+  {
+    id: 'dkur-1',
+    kodeDokumen: 'DOK-KUR-01',
+    namaDokumen: 'Surat Keputusan (SK) Direktur Penetapan Kurikulum Magister S2 Pendidikan Dasar Berbasis OBE',
+    kategori: 'SK & Kebijakan',
+    versi: 'V.3.2 (Revisi 2025/2026)',
+    tahunBerlaku: '2025 - 2029',
+    tanggalPenetapan: '2025-08-15',
+    nomorSk: 'SK-DIR-PASCA/012/VIII/2025',
+    statusValidasi: 'Tervalidasi Direktur',
+    pejabatPengesah: 'Dr. Drs. Yunus Busa, M.Si. (Direktur Pascasarjana)',
+    tautanBerkas: 'https://pasca.unimen.ac.id/kurikulum/sk-kurikulum-s2-pendas-2025.pdf',
+    ukuranBerkas: '2.4 MB',
+    deskripsi: 'Landasan yuridis penetapan kurikulum Magister Pendidikan Dasar mengacu Permendiktisaintek No. 39 Tahun 2025, standar LAMDIK, dan KKNI Level 8 berbobot 42 SKS.'
+  },
+  {
+    id: 'dkur-2',
+    kodeDokumen: 'DOK-KUR-02',
+    namaDokumen: 'Buku Pedoman Kurikulum Outcome-Based Education (OBE) & Profil Lulusan Magister Dikdas',
+    kategori: 'Pedoman Kurikulum OBE',
+    versi: 'Edisi 3.0 Tahun 2025',
+    tahunBerlaku: '2025 - 2029',
+    tanggalPenetapan: '2025-08-20',
+    nomorSk: 'PED-OBE-S2-2025/01',
+    statusValidasi: 'Tervalidasi Direktur',
+    pejabatPengesah: 'Dr. Masnur, S.Pd., M.Pd. (Ketua Program Studi)',
+    tautanBerkas: 'https://pasca.unimen.ac.id/kurikulum/pedoman-obe-s2-unimen.pdf',
+    ukuranBerkas: '4.8 MB',
+    deskripsi: 'Memuat Visi Keilmuan Program Studi ("Menjadi Program Studi Magister Pendidikan Dasar yang unggul dalam pengembangan keilmuan, inovasi pembelajaran, dan riset pendidikan dasar yang inklusif, adaptif, berbasis kearifan lokal, berwawasan multidisipliner, serta berlandaskan nilai Islam berkemajuan dan Kemuhammadiyahan"), 5 profil lulusan, CPL, dan matriks CPMK.'
+  },
+  {
+    id: 'dkur-3',
+    kodeDokumen: 'DOK-KUR-03',
+    namaDokumen: 'Peta Keterkaitan CPL (Capaian Pembelajaran Lulusan) dengan 16 Mata Kuliah & CPMK',
+    kategori: 'Peta CPL-CPMK',
+    versi: 'V.2.1',
+    tahunBerlaku: '2025 - 2029',
+    tanggalPenetapan: '2025-08-25',
+    statusValidasi: 'Tervalidasi Direktur',
+    pejabatPengesah: 'Nurwafiqah Amirah Budi, S.Pd., M.Pd. (Ketua GPMF Pascasarjana)',
+    tautanBerkas: 'https://pasca.unimen.ac.id/kurikulum/matriks-cpl-cpmk-lengkap.pdf',
+    ukuranBerkas: '3.1 MB',
+    deskripsi: 'Pemetaan komprehensif 5 CPL ke dalam 45 CPMK mata kuliah dengan indikator kinerja asesmen terukur.'
+  },
+  {
+    id: 'dkur-4',
+    kodeDokumen: 'DOK-KUR-04',
+    namaDokumen: 'Buku Portofolio RPS (Rencana Pembelajaran Semester) 16 Mata Kuliah Terintegrasi Riset & PkM',
+    kategori: 'RPS Mata Kuliah',
+    versi: 'Semester Ganjil & Genap 2026/2027',
+    tahunBerlaku: '2026/2027',
+    tanggalPenetapan: '2026-02-10',
+    statusValidasi: 'Tervalidasi Direktur',
+    pejabatPengesah: 'Dr. Masnur, S.Pd., M.Pd. (Kaprodi S2)',
+    tautanBerkas: 'https://pasca.unimen.ac.id/kurikulum/portofolio-rps-16mk-s2.pdf',
+    ukuranBerkas: '12.5 MB',
+    deskripsi: 'Kumpulan RPS lengkap 16 mata kuliah (42 SKS) memuat rancangan 16 pertemuan, rubrik asesmen autentik, dan integrasi hasil penelitian dosen.'
+  },
+  {
+    id: 'dkur-5',
+    kodeDokumen: 'DOK-KUR-05',
+    namaDokumen: 'Buku Pedoman Capstone Project Tesis & Rekognisi Publikasi Jurnal Bereputasi Internasional (Scopus/Sinta)',
+    kategori: 'Pedoman Capstone & Tesis',
+    versi: 'Revisi Terpadu 2026',
+    tahunBerlaku: '2025 - 2028',
+    tanggalPenetapan: '2026-01-15',
+    nomorSk: 'SK-DIR-PASCA/004/I/2026',
+    statusValidasi: 'Tervalidasi Direktur',
+    pejabatPengesah: 'Dr. Drs. Yunus Busa, M.Si. (Direktur Pascasarjana)',
+    tautanBerkas: 'https://pasca.unimen.ac.id/kurikulum/panduan-tesis-rekognisi-s2.pdf',
+    ukuranBerkas: '5.2 MB',
+    deskripsi: 'Panduan tata cara penyusunan proposal, seminar hasil, sidang tesis tertutup, serta ekuivalensi publikasi artikel ilmiah bereputasi pengganti ujian tesis (8 SKS).'
+  },
+  {
+    id: 'dkur-6',
+    kodeDokumen: 'DOK-KUR-06',
+    namaDokumen: 'Standar Operasional Prosedur (SOP) Asesmen dan Evaluasi Berbasis Rubrik Analitik Pascasarjana',
+    kategori: 'Pedoman Kurikulum OBE',
+    versi: 'V.1.5',
+    tahunBerlaku: '2025 - 2029',
+    tanggalPenetapan: '2025-09-01',
+    statusValidasi: 'Tervalidasi Direktur',
+    pejabatPengesah: 'Nurwafiqah Amirah Budi, S.Pd., M.Pd. (Ketua GPMF)',
+    tautanBerkas: 'https://pasca.unimen.ac.id/kurikulum/sop-asesmen-rubrik-s2.pdf',
+    ukuranBerkas: '1.8 MB',
+    deskripsi: 'Pedoman baku bagi dosen dalam mengunggah penilaian CPMK, UTS, UAS, proyek, dan penugasan berbasis rubrik analitik pada SIMPRODI.'
+  }
+];

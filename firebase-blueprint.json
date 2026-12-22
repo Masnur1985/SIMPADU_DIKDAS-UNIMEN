@@ -1,0 +1,167 @@
+{
+  "entities": {
+    "user": {
+      "title": "User Profile",
+      "description": "User profile with role and academic affiliation",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 128 },
+        "nama": { "type": "string", "maxLength": 100 },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "kaprodi", "dosen", "mahasiswa", "direktur", "gpmf"]
+        },
+        "nimOrNidn": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["uid", "email", "nama", "role"]
+    },
+    "course": {
+      "title": "Mata Kuliah",
+      "description": "Master kurikulum mata kuliah OBE",
+      "type": "object",
+      "properties": {
+        "kode": { "type": "string", "maxLength": 20 },
+        "nama": { "type": "string", "maxLength": 120 },
+        "sks": { "type": "number" },
+        "semester": { "type": "number" },
+        "dosenPengampuIds": { "type": "array" }
+      },
+      "required": ["kode", "nama", "sks", "semester"]
+    },
+    "pertemuan": {
+      "title": "Pertemuan Kuliah & BAP",
+      "description": "Sesi perkuliahan 1-16 beserta Berita Acara dan Presensi",
+      "type": "object",
+      "properties": {
+        "nomorPertemuan": { "type": "number" },
+        "tanggal": { "type": "string", "maxLength": 30 },
+        "topik": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["Selesai", "Sedang Berlangsung", "Belum Dimulai"] },
+        "isLocked": { "type": "boolean" },
+        "kodePresensi": { "type": "string", "maxLength": 10 }
+      },
+      "required": ["nomorPertemuan", "tanggal", "topik", "status"]
+    },
+    "connectionTest": {
+      "title": "Connection Test",
+      "description": "Probe document for validating Firestore connectivity",
+      "type": "object",
+      "properties": {
+        "ping": { "type": "string", "maxLength": 64 }
+      }
+    },
+    "edomSubmission": {
+      "title": "EDOM Submission",
+      "description": "Hasil evaluasi dosen oleh mahasiswa (EDOM) tersinkronisasi dengan Kaprodi dan GPMF",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "periodeId": { "type": "string", "maxLength": 64 },
+        "semesterNama": { "type": "string", "maxLength": 100 },
+        "mahasiswaId": { "type": "string", "maxLength": 64 },
+        "mahasiswaNim": { "type": "string", "maxLength": 30 },
+        "mahasiswaNama": { "type": "string", "maxLength": 100 },
+        "dosenId": { "type": "string", "maxLength": 64 },
+        "dosenNama": { "type": "string", "maxLength": 100 },
+        "dosenGelar": { "type": "string", "maxLength": 60 },
+        "dosenNidn": { "type": "string", "maxLength": 30 },
+        "mataKuliahKode": { "type": "string", "maxLength": 30 },
+        "mataKuliahNama": { "type": "string", "maxLength": 150 },
+        "sks": { "type": "number" },
+        "tanggalPengisian": { "type": "string", "maxLength": 40 },
+        "skorPedagogik": { "type": "number" },
+        "skorProfesional": { "type": "number" },
+        "skorKepribadian": { "type": "number" },
+        "skorSosial": { "type": "number" },
+        "skorTotal": { "type": "number" },
+        "masukanPositif": { "type": "string", "maxLength": 1000 },
+        "aspekPerbaikan": { "type": "string", "maxLength": 1000 },
+        "saranPerbaikan": { "type": "string", "maxLength": 1000 },
+        "kelasRombel": { "type": "string", "maxLength": 60 },
+        "validItemCount": { "type": "number" },
+        "tbItemCount": { "type": "number" },
+        "persentaseCapaian": { "type": "number" },
+        "tokenValidasi": { "type": "string", "maxLength": 80 },
+        "isAnonim": { "type": "boolean" }
+      },
+      "required": ["id", "ownerUid", "periodeId", "mahasiswaId", "dosenId", "mataKuliahKode", "skorTotal", "tokenValidasi"]
+    },
+    "cloudSyncRecord": {
+      "title": "Cloud Sync Record",
+      "description": "Record sinkronisasi cloud per modul akademik (Akreditasi, Luaran, Jurnal, Survei, Audit)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "moduleKey": {
+          "type": "string",
+          "enum": [
+            "akreditasi_dokumen",
+            "dosen_luaran",
+            "mahasiswa_karya",
+            "jurnal_akademik",
+            "survei_kepuasan",
+            "survei_visi_keilmuan",
+            "survei_rtl_matriks",
+            "ppepp_dokumen",
+            "mata_kuliah_rps",
+            "nilai_mahasiswa",
+            "logbook_tesis",
+            "dokumen_kurikulum",
+            "audit_log",
+            "dosen_list",
+            "mahasiswa_list",
+            "tesis_list",
+            "rekognisi_list",
+            "pertemuan_list",
+            "jadwal_kuliah",
+            "jadwal_ujian",
+            "defense_slots",
+            "bimbingan_pa",
+            "perkembangan_pa",
+            "dokumen_tugas_kuliah",
+            "student_documents",
+            "monthly_reports",
+            "survei_edom_periods"
+          ]
+        },
+        "actorRole": { "type": "string", "maxLength": 30 },
+        "actorEmail": { "type": "string", "maxLength": 128 },
+        "itemCount": { "type": "number" },
+        "payloadJson": { "type": "string", "maxLength": 400000 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "ownerUid", "moduleKey", "itemCount", "payloadJson", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/user" },
+      "description": "User profile collection partitioned by user ID"
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/course" },
+      "description": "Mata kuliah curriculum collection"
+    },
+    "/pertemuan/{pertemuanId}": {
+      "schema": { "$ref": "#/entities/pertemuan" },
+      "description": "Perkuliahan meeting and BAP collection"
+    },
+    "/test/{testId}": {
+      "schema": { "$ref": "#/entities/connectionTest" },
+      "description": "Connection test probe endpoint"
+    },
+    "/edom_submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/edomSubmission" },
+      "description": "Koleksi evaluasi dosen oleh mahasiswa (EDOM) tersinkronisasi untuk Kaprodi dan GPMF"
+    },
+    "/prodi_sync/{recordId}": {
+      "schema": { "$ref": "#/entities/cloudSyncRecord" },
+      "description": "Koleksi sinkronisasi cloud data prodi (Akreditasi, Luaran, Jurnal, Survei, Audit)"
+    }
+  }
+}

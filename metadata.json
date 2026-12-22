@@ -1,0 +1,8 @@
+{
+  "name": "Remix SIMPRODI S2 Pendidikan Dasar UM Enrekang",
+  "description": "Sistem Informasi Manajemen S2 Pendidikan Dasar: Kurikulum OBE \u0026 Validasi Pascasarjana, Presensi Digital, Capaian CPMK, dan Penilaian Tugas Akhir (Tesis \u0026 Rekognisi Artikel)",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

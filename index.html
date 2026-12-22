@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIMPRODI S2 Pendidikan Dasar - Universitas Muhammadiyah Enrekang</title>
+    <meta name="description" content="Sistem Informasi Manajemen Program Studi S2 Pendidikan Dasar: Kurikulum OBE, Presensi Digital & Asesmen CPMK, Penilaian Tugas Akhir (Tesis & Rekognisi Artikel)." />
+    <meta property="og:title" content="SIMPRODI S2 Pendidikan Dasar - Universitas Muhammadiyah Enrekang" />
+    <meta property="og:description" content="Sistem Informasi Manajemen Program Studi S2 Pendidikan Dasar: Kurikulum OBE, Presensi Digital & Asesmen CPMK, Penilaian Tugas Akhir (Tesis & Rekognisi Artikel)." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('simprodi_dark_mode');
+          var theme = localStorage.getItem('simprodi_theme');
+          var isDark = saved !== null ? saved === 'true' : theme === 'dark';
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

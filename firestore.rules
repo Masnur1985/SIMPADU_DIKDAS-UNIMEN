@@ -1,0 +1,199 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. Global Safety Net (Default-Deny Catch-All)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Primitives
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isEmailVerified() && request.auth.token.email == 'masnur1985@gmail.com';
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidUser(data) {
+      return data.keys().hasAll(['uid', 'email', 'nama', 'role']) &&
+             data.keys().hasOnly(['uid', 'email', 'nama', 'role', 'nimOrNidn', 'createdAt', 'updatedAt']) &&
+             data.uid is string && data.uid.size() <= 128 &&
+             data.email is string && data.email.size() <= 128 &&
+             data.nama is string && data.nama.size() <= 100 &&
+             data.role in ['admin', 'kaprodi', 'dosen', 'mahasiswa', 'direktur', 'gpmf'] &&
+             (!('nimOrNidn' in data) || (data.nimOrNidn is string && data.nimOrNidn.size() <= 30)) &&
+             (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 40)) &&
+             (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 40));
+    }
+
+    function isValidEdomSubmission(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'periodeId', 'mahasiswaId', 'dosenId', 'mataKuliahKode', 'skorTotal', 'tokenValidasi']) &&
+             data.keys().hasOnly([
+               'id', 'ownerUid', 'periodeId', 'semesterNama', 'mahasiswaId', 'mahasiswaNim',
+               'mahasiswaNama', 'dosenId', 'dosenNama', 'dosenGelar', 'dosenNidn',
+               'mataKuliahKode', 'mataKuliahNama', 'sks', 'tanggalPengisian',
+               'skorPedagogik', 'skorProfesional', 'skorKepribadian', 'skorSosial',
+               'skorTotal', 'masukanPositif', 'aspekPerbaikan', 'saranPerbaikan',
+               'kelasRombel', 'validItemCount', 'tbItemCount', 'persentaseCapaian',
+               'tokenValidasi', 'isAnonim'
+             ]) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.ownerUid is string && data.ownerUid.size() <= 128 &&
+             data.periodeId is string && data.periodeId.size() <= 64 &&
+             data.mahasiswaId is string && data.mahasiswaId.size() <= 64 &&
+             data.dosenId is string && data.dosenId.size() <= 64 &&
+             data.mataKuliahKode is string && data.mataKuliahKode.size() <= 30 &&
+             data.skorTotal is number &&
+             data.tokenValidasi is string && data.tokenValidasi.size() <= 80 &&
+             (!('semesterNama' in data) || (data.semesterNama is string && data.semesterNama.size() <= 100)) &&
+             (!('mahasiswaNim' in data) || (data.mahasiswaNim is string && data.mahasiswaNim.size() <= 30)) &&
+             (!('mahasiswaNama' in data) || (data.mahasiswaNama is string && data.mahasiswaNama.size() <= 100)) &&
+             (!('dosenNama' in data) || (data.dosenNama is string && data.dosenNama.size() <= 100)) &&
+             (!('dosenGelar' in data) || (data.dosenGelar is string && data.dosenGelar.size() <= 60)) &&
+             (!('dosenNidn' in data) || (data.dosenNidn is string && data.dosenNidn.size() <= 30)) &&
+             (!('mataKuliahNama' in data) || (data.mataKuliahNama is string && data.mataKuliahNama.size() <= 150)) &&
+             (!('sks' in data) || data.sks is number) &&
+             (!('tanggalPengisian' in data) || (data.tanggalPengisian is string && data.tanggalPengisian.size() <= 40)) &&
+             (!('skorPedagogik' in data) || data.skorPedagogik is number) &&
+             (!('skorProfesional' in data) || data.skorProfesional is number) &&
+             (!('skorKepribadian' in data) || data.skorKepribadian is number) &&
+             (!('skorSosial' in data) || data.skorSosial is number) &&
+             (!('masukanPositif' in data) || (data.masukanPositif is string && data.masukanPositif.size() <= 1000)) &&
+             (!('aspekPerbaikan' in data) || (data.aspekPerbaikan is string && data.aspekPerbaikan.size() <= 1000)) &&
+             (!('saranPerbaikan' in data) || (data.saranPerbaikan is string && data.saranPerbaikan.size() <= 1000)) &&
+             (!('kelasRombel' in data) || (data.kelasRombel is string && data.kelasRombel.size() <= 60)) &&
+             (!('validItemCount' in data) || data.validItemCount is number) &&
+             (!('tbItemCount' in data) || data.tbItemCount is number) &&
+             (!('persentaseCapaian' in data) || data.persentaseCapaian is number) &&
+             (!('isAnonim' in data) || data.isAnonim is bool);
+    }
+
+    function isValidSyncRecord(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'moduleKey', 'itemCount', 'payloadJson', 'updatedAt']) &&
+             data.keys().hasOnly(['id', 'ownerUid', 'moduleKey', 'actorRole', 'actorEmail', 'itemCount', 'payloadJson', 'updatedAt']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.ownerUid is string && data.ownerUid.size() <= 128 &&
+             data.moduleKey in [
+               'akreditasi_dokumen', 'dosen_luaran', 'mahasiswa_karya', 'jurnal_akademik',
+               'survei_kepuasan', 'survei_visi_keilmuan', 'survei_rtl_matriks', 'ppepp_dokumen',
+               'mata_kuliah_rps', 'nilai_mahasiswa', 'logbook_tesis', 'dokumen_kurikulum', 'audit_log',
+               'dosen_list', 'mahasiswa_list', 'tesis_list', 'rekognisi_list', 'pertemuan_list',
+               'jadwal_kuliah', 'jadwal_ujian', 'defense_slots', 'bimbingan_pa', 'perkembangan_pa',
+               'dokumen_tugas_kuliah', 'student_documents', 'monthly_reports', 'survei_edom_periods'
+             ] &&
+             data.itemCount is number &&
+             data.payloadJson is string && data.payloadJson.size() <= 400000 &&
+             data.updatedAt is string && data.updatedAt.size() <= 40 &&
+             (!('actorRole' in data) || (data.actorRole is string && data.actorRole.size() <= 30)) &&
+             (!('actorEmail' in data) || (data.actorEmail is string && data.actorEmail.size() <= 128));
+    }
+
+    // 4. Connection Test Probe
+    match /test/{testId} {
+      allow get: if isValidId(testId);
+      allow list: if false;
+      allow write: if false;
+    }
+
+    // 5. Users Collection (PII Isolated & Owner Restrictive)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isBootstrappedAdmin());
+      allow list: if isSignedIn() && (resource.data.uid == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isValidId(userId) &&
+                       isOwner(userId) &&
+                       isValidUser(incoming()) &&
+                       incoming().uid == request.auth.uid &&
+                       (incoming().role == 'mahasiswa' || isBootstrappedAdmin());
+      allow update: if isValidId(userId) &&
+                       isValidUser(incoming()) &&
+                       (
+                         (
+                           isOwner(userId) &&
+                           incoming().uid == existing().uid &&
+                           incoming().role == existing().role &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['nama', 'email', 'nimOrNidn', 'updatedAt'])
+                         ) ||
+                         isBootstrappedAdmin()
+                       );
+      allow delete: if false;
+    }
+
+    // 6. Courses Collection
+    match /courses/{courseId} {
+      allow get: if isValidId(courseId) && isSignedIn();
+      allow list: if isSignedIn() && resource.data.kode is string;
+      allow write: if false;
+    }
+
+    // 7. Pertemuan & BAP Collection
+    match /pertemuan/{pertemuanId} {
+      allow get: if isValidId(pertemuanId) && isSignedIn();
+      allow list: if isSignedIn() && resource.data.nomorPertemuan is number;
+      allow write: if false;
+    }
+
+    // 8. EDOM Submissions Collection
+    match /edom_submissions/{submissionId} {
+      allow get: if isValidId(submissionId) && isSignedIn() && (existing().ownerUid == request.auth.uid || isBootstrappedAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerUid == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isValidId(submissionId) &&
+                       isSignedIn() &&
+                       isValidEdomSubmission(incoming()) &&
+                       incoming().ownerUid == request.auth.uid;
+      allow update: if isValidId(submissionId) &&
+                       isSignedIn() &&
+                       isValidEdomSubmission(incoming()) &&
+                       incoming().ownerUid == existing().ownerUid &&
+                       (existing().ownerUid == request.auth.uid || isBootstrappedAdmin()) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'skorPedagogik', 'skorProfesional', 'skorKepribadian',
+                         'skorSosial', 'skorTotal', 'masukanPositif', 'aspekPerbaikan',
+                         'saranPerbaikan', 'kelasRombel', 'validItemCount', 'tbItemCount',
+                         'persentaseCapaian', 'isAnonim'
+                       ]);
+      allow delete: if false;
+    }
+
+    // 9. Prodi Cloud Sync Collection
+    match /prodi_sync/{recordId} {
+      allow get: if isValidId(recordId) && isSignedIn() && (existing().ownerUid == request.auth.uid || isBootstrappedAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerUid == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isValidId(recordId) &&
+                       isSignedIn() &&
+                       isValidSyncRecord(incoming()) &&
+                       incoming().ownerUid == request.auth.uid;
+      allow update: if isValidId(recordId) &&
+                       isSignedIn() &&
+                       isValidSyncRecord(incoming()) &&
+                       incoming().ownerUid == existing().ownerUid &&
+                       (existing().ownerUid == request.auth.uid || isBootstrappedAdmin()) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'payloadJson', 'itemCount', 'updatedAt', 'actorRole', 'actorEmail'
+                       ]);
+      allow delete: if false;
+    }
+  }
+}
